@@ -1,0 +1,29 @@
+# loop-cybersec — authorized security-testing plugin for the Loop agent harness.
+#
+# This crate is intentionally DETACHED from the parent Loop cargo workspace
+# (note the empty [workspace] table at the bottom). Building it never touches
+# the loop workspace build or its Cargo.lock.
+[package]
+name = "loop-cybersec"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Authorized security-testing plugin for the Loop agent harness: scope-gated SAST/SCA/secret scanning, findings and reporting, exposed over MCP, plus a tool_call scope-guard hook."
+repository = "https://github.com/soketlabs/loop"
+
+[[bin]]
+name = "loop-cybersec"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "process", "fs"] }
+anyhow = "1"
+
+[profile.release]
+strip = true
+
+# Detach from any parent cargo workspace so this never affects the loop build.
+[workspace]

@@ -1,0 +1,40 @@
+# loop-cybersec engagement scope.
+#
+# This file defines what you are AUTHORIZED to test. The scope guard reads it
+# before every active/network tool call. With no engagement.yaml present, all
+# active actions are blocked (fail-closed); code-only scans still run on local paths.
+#
+# Copy this to engagement.yaml and edit it:
+#   cp engagement.example.yaml engagement.yaml
+
+engagement: "Example Corp — web app assessment"
+
+authorization:
+  authorized_by: "Name, Title (the person who authorized this test)"
+  reference: "SOW / ticket / written authorization reference"
+  start: 2026-12-16
+  end: 2026-12-31
+
+scope:
+  # Hosts you are authorized to actively test. Supports exact names, a leading
+  # "*." wildcard for subdomains, and bare IPs. Deny always beats allow.
+  in_scope_hosts:
+    - example.com
+    - "*.example.com"
+    - 203.0.113.10
+
+  # Hosts that must never be touched, even if they match an in-scope wildcard.
+  out_of_scope_hosts:
+    - admin.example.com
+    - prod-db.example.com
+
+  # Local source trees you are authorized to audit (SAST/SCA/secret scans).
+  in_scope_paths:
+    - /path/to/your/repo
+
+rules_of_engagement:
+  # Active scanners (nuclei, nmap, etc.) are blocked unless this is true,
+  # even for in-scope hosts. Keep false until live testing is authorized.
+  allow_active_scanning: false
+  # Advisory rate cap for active tools (requests per second).
+  max_rps: 5

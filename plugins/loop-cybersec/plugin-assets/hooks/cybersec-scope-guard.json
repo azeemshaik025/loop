@@ -1,0 +1,8 @@
+{
+  "name": "cybersec-scope-guard",
+  "on": "tool_call",
+  "action": {
+    "command": ["/REPLACE/WITH/ABSOLUTE/PATH/TO/loop-cybersec", "scope-check"],
+    "timeoutMs": 10000
+  }
+}
